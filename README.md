@@ -1,1 +1,1 @@
-readme hi
+This program uses the hungarian algorithm to caluculate the best defensive matchups between two teams.
