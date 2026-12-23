@@ -3,6 +3,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 import static java.lang.IO.print;
 
@@ -36,6 +37,31 @@ public class BestDefensiveMatchups {
             }
         }
         return new Roster(teamA, teamB, ratings);
+    }
+
+    /*
+    Methods to choose players.
+     */
+
+    static int[] bestLineup(List<Player> team, int lineupSize) {
+        List<Player> sorted = new ArrayList<>(team);
+        sorted.sort((p, q) -> Double.compare(q.netRating(), p.netRating()));  // highest to lowest
+
+        int[] lineup = new int[lineupSize];
+        for (int i = 0; i < lineupSize; i++) lineup[i] = team.indexOf(sorted.get(i));
+        return lineup;
+    }
+
+    static int[] choosePlayers(Scanner input, String message, List<Player> team, int lineupSize) {
+        System.out.println("\n" + message);
+        for (int i = 0; i < team.size(); i++) {
+            System.out.printf("  %d. %s ",
+                    i + 1, team.get(i).jersey());
+        }
+        System.out.print("Choose " + lineupSize + ", numbers separated by spaces: ");
+        int[] lineup = new int[lineupSize];
+        for (int i = 0; i < lineupSize; i++) lineup[i] = input.nextInt() - 1;
+        return lineup;
     }
     void main() {
         print("hi");
