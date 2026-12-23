@@ -6,8 +6,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
-import static java.lang.IO.print;
-
 public class BestDefensiveMatchups {
 
     // Class for player to hold jersey and net rating values.
