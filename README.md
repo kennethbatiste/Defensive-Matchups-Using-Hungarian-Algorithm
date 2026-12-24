@@ -14,4 +14,6 @@ This will return the lineup that has the lowest net defensive rating.
 
 The project contains two test rosters, one with only 5 players on each team, and one with 10 players on each team. The code can be changed to use either file, but it is easy to verify the program chose the best matchups with the default "roster.csv". In the file "big_roster.csv" the player jersey numbers are not ordered like the default so it will be harder to see if the matchup is correct.
 
+With larger roster sizes this will be more efficient than brute force O(n^3).
+
 Note: There is no error catching so if you choose a lineup size larger than five for the default roster file, or larger than the team size in either file it will cause the program to crash.
